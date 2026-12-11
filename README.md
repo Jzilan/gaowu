@@ -8,8 +8,10 @@
 
 更新会保留聊天、楼层变量、头像、个人添加的脚本与正则，以及世界书里的私人条目和启停设置。作者和玩家同时改过同一个世界书字段时，保留玩家的修改。
 
+「世界」页可查看主角是否接触过宇宙，变量 `宇宙状态.是否接触到宇宙` 默认为「否」。确证接触后记为「是」，从下一次扫描开始，宇宙文明总设定常驻，六个宇宙境界和五个外部势力按原关键词生效。每个聊天按自己的楼层变量决定启停，世界书编辑器显示共享的默认开关。
+
 ## 发布下一版
 
 1. 在新版角色卡中同步修改 `data.character_version`、`data.extensions.gaowu_release.version` 和状态栏脚本里的 `WZ_RELEASE_VERSION`。两个受管理 ID 数组对应本次发布的角色脚本与正则。将新版 PNG 放入 `install/万族之灾.png`。
-2. 从同一份卡生成更新文件，例如 `python tools/build_release.py 新版卡.json 1.0.6`。`baselines/legacy.json` 保存首次接入用的原卡基线，后续版本沿用。
-3. 提交变更后执行 `git tag gaowu-v1.0.6` 和 `git push --atomic origin main refs/tags/gaowu-v1.0.6`。每版使用新标签。`main/channels.json` 指向发布清单，客户端按标签读取清单、脚本、正则、开场资料和世界书分片，并逐项核对 SHA-256。
+2. 从同一份卡生成更新文件，例如 `python tools/build_release.py 新版卡.json 1.0.8`。`baselines/legacy.json` 保存首次接入用的原卡基线，后续版本沿用。
+3. 提交变更后执行 `git tag gaowu-v1.0.8` 和 `git push --atomic origin main refs/tags/gaowu-v1.0.8`。每版使用新标签。`main/channels.json` 指向发布清单，客户端按标签读取清单、脚本、正则、开场资料和世界书分片，并逐项核对 SHA-256。
