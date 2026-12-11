@@ -1,4 +1,4 @@
-"""Build the stable channel from a complete exported Wan Zu character card."""
+"""Build the current release channel from a complete exported Wan Zu character card."""
 import argparse
 import hashlib
 import json
