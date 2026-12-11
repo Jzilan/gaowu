@@ -10,8 +10,10 @@
 
 「世界」页默认只显示蓝星星图和蓝星纪要。当前存档的 `宇宙状态.是否接触到宇宙` 为「是」时，可进入深空星图查看宇宙新闻，世界书编辑器里的 13 条开关也会自动打开。切回值为「否」的存档时，世界页恢复蓝星视图，相关世界书条目自动关闭。开启后宇宙文明总设定常驻，六个宇宙境界、五个外部势力和「宇宙经济体系与星币」按关键词生效。星币由开放星港和星际商会承兑，蓝星境内沿用联邦币。
 
+接触宇宙后，「行囊」会在联邦币旁显示独立的星币余额，初始为 0，精确到星分。完成兑换时，两种余额分别记实扣和扣费后的净到账。
+
 ## 发布下一版
 
 1. 在新版角色卡中同步修改 `data.character_version`、`data.extensions.gaowu_release.version` 和状态栏脚本里的 `WZ_RELEASE_VERSION`。两个受管理 ID 数组对应本次发布的角色脚本与正则。将新版 PNG 放入 `install/万族之灾.png`。
-2. 从同一份卡生成更新文件，例如 `python tools/build_release.py 新版卡.json 1.0.10`。`baselines/legacy.json` 保存首次接入用的原卡基线，后续版本沿用。
-3. 提交变更后执行 `git tag gaowu-v1.0.10` 和 `git push --atomic origin main refs/tags/gaowu-v1.0.10`。每版使用新标签。`main/channels.json` 指向发布清单，客户端按标签读取清单、脚本、正则、开场资料和世界书分片，并逐项核对 SHA-256。
+2. 从同一份卡生成更新文件，例如 `python tools/build_release.py 新版卡.json 1.0.11`。`baselines/legacy.json` 保存首次接入用的原卡基线，后续版本沿用。
+3. 提交变更后执行 `git tag gaowu-v1.0.11` 和 `git push --atomic origin main refs/tags/gaowu-v1.0.11`。每版使用新标签。`main/channels.json` 指向发布清单，客户端按标签读取清单、脚本、正则、开场资料和世界书分片，并逐项核对 SHA-256。
