@@ -1,6 +1,6 @@
 # 万族之灾
 
-在状态栏「设置」中点「检查更新」即可查看已安装版本、可用版本和本次改动。发现新版后，「更新」才可点击。点「更新」安装刚才看到的版本，进度到 100% 后点「立即刷新」，即可继续原聊天。首次从 1.0.1 或更早版本更新，请使用浏览器刷新一次。
+在状态栏「设置」中点「检查更新」即可查看已安装版本和可用版本。发现新版后，「更新」才可点击。点「更新」安装刚才看到的版本，进度到 100% 后点「立即刷新」，即可继续原聊天。首次从 1.0.1 或更早版本更新，请使用浏览器刷新一次。
 
 首次使用可以直接导入[角色卡 PNG](install/万族之灾.png)。已经在玩旧卡的玩家可以在酒馆助手的「角色脚本」中导入[旧卡热更新接入](install/旧卡热更新接入.json)，启用并刷新后，在原卡设置中更新一次。
 
@@ -11,5 +11,5 @@
 ## 发布下一版
 
 1. 在新版角色卡中同步修改 `data.character_version`、`data.extensions.gaowu_release.version` 和状态栏脚本里的 `WZ_RELEASE_VERSION`。两个受管理 ID 数组对应本次发布的角色脚本与正则。将新版 PNG 放入 `install/万族之灾.png`。
-2. 从同一份卡生成更新文件，例如 `python tools/build_release.py 新版卡.json 1.0.4 --note "写本次更新内容"`。`baselines/legacy.json` 保存首次接入用的原卡基线，后续版本沿用。
-3. 提交变更后执行 `git tag gaowu-v1.0.4` 和 `git push --atomic origin main refs/tags/gaowu-v1.0.4`。每版使用新标签。`main/channels.json` 指向发布清单，客户端按标签读取清单、脚本、正则、开场资料和世界书分片，并逐项核对 SHA-256。
+2. 从同一份卡生成更新文件，例如 `python tools/build_release.py 新版卡.json 1.0.5`。`baselines/legacy.json` 保存首次接入用的原卡基线，后续版本沿用。
+3. 提交变更后执行 `git tag gaowu-v1.0.5` 和 `git push --atomic origin main refs/tags/gaowu-v1.0.5`。每版使用新标签。`main/channels.json` 指向发布清单，客户端按标签读取清单、脚本、正则、开场资料和世界书分片，并逐项核对 SHA-256。

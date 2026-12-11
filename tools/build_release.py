@@ -28,7 +28,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('card', type=Path)
     p.add_argument('version')
-    p.add_argument('--note', action='append', required=True)
+    p.add_argument('--note', action='append', default=[])
     p.add_argument('--original', type=Path, help='首次建库时的原始角色卡')
     p.add_argument('--previous', type=Path, help='首次建库时上一张无版本号状态栏卡')
     args = p.parse_args()
